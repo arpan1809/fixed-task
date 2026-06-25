@@ -1,0 +1,59 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 4,
+            "passed": 3,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1782372901.3451755,
+            "stop": 1782372901.3769996
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_exists_and_contains_valid_json",
+                "status": "passed",
+                "duration": 0.001037674998769944,
+                "start": 1782372901.356009,
+                "stop": 1782372901.3584218,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_total_requests_matches_log",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0009283439994760556,
+                "start": 1782372901.3587008,
+                "stop": 1782372901.3718386,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_total_requests_matches_log():\n        \"\"\"Success criterion 2: total_requests equals the number of non-empty lines in /app/access.log.\"\"\"\n        with REPORT_PATH.open() as f:\n            report = json.load(f)\n        expected_total, _, _ = _expected_counts()\n>       assert report[\"total_requests\"] == expected_total\nE       assert 7 == 6\n\n/tests/test_outputs.py:37: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_unique_ips_matches_log",
+                "status": "passed",
+                "duration": 0.0008366740003111772,
+                "start": 1782372901.3722148,
+                "stop": 1782372901.3738327,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_top_path_matches_log",
+                "status": "passed",
+                "duration": 0.0006340099989756709,
+                "start": 1782372901.3741543,
+                "stop": 1782372901.3758729,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}
